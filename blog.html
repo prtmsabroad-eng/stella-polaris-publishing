@@ -334,6 +334,7 @@ nav {
 }
 .author-name { font-size:0.85rem; font-weight:600; color:var(--dark); }
 .author-sub { font-size:0.75rem; color:#888; }
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 <script src="/consent.js" defer></script>
 </head>
@@ -341,9 +342,9 @@ nav {
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
 
-<nav>
+<nav aria-label="Main">
   <a href="index.html" class="nav-logo">STELLA POLARIS</a>
-  <a href="index.html" class="nav-back">← Back to site</a>
+  <a href="index.html" class="nav-back"><span aria-hidden="true">←</span> Back to site</a>
 </nav>
 
 <div id="main-content" tabindex="-1" class="blog-header" role="main">
@@ -356,51 +357,51 @@ nav {
 
   <div class="post-card" onclick="openPost('post1')">
     <div class="post-meta"><span class="post-num">01</span><span class="post-tag">Neurodivergent Life</span></div>
-    <div class="post-title">What Nobody Told Me About Cleaning With a Neurodivergent Brain</div>
+    <div class="post-title" role="heading" aria-level="2">What Nobody Told Me About Cleaning With a Neurodivergent Brain</div>
     <div class="post-excerpt">My mother's approach to cleaning was a demand, not a practice. Here is how I'm rewriting that script — and why a clean space is a mental health decision, not a performance.</div>
-    <a class="read-link" onclick="event.stopPropagation(); openPost('post1')">Read →</a>
+    <a class="read-link" href="#post1" onclick="event.stopPropagation(); openPost('post1')">Read<span class="sr-only">: What Nobody Told Me About Cleaning With a Neurodivergent Brain</span> <span aria-hidden="true">→</span></a>
   </div>
 
   <div class="post-card" onclick="openPost('post2')">
     <div class="post-meta"><span class="post-num">02</span><span class="post-tag">Universal Laws</span></div>
-    <div class="post-title">The Law of Love Is Not an Emotion</div>
+    <div class="post-title" role="heading" aria-level="2">The Law of Love Is Not an Emotion</div>
     <div class="post-excerpt">Most people think love is something you feel. Nova taught me it is something you do. Here is how I teach my daughter to live inside a law instead of around it.</div>
-    <a class="read-link" onclick="event.stopPropagation(); openPost('post2')">Read →</a>
+    <a class="read-link" href="#post2" onclick="event.stopPropagation(); openPost('post2')">Read<span class="sr-only">: The Law of Love Is Not an Emotion</span> <span aria-hidden="true">→</span></a>
   </div>
 
   <div class="post-card" onclick="openPost('post3')">
     <div class="post-meta"><span class="post-num">03</span><span class="post-tag">Theology</span></div>
-    <div class="post-title">She Was Never a Sinner</div>
+    <div class="post-title" role="heading" aria-level="2">She Was Never a Sinner</div>
     <div class="post-excerpt">Mary Magdalene was the closest person to the most important teacher in Western history. The story they told about her was always about controlling what women know.</div>
-    <a class="read-link" onclick="event.stopPropagation(); openPost('post3')">Read →</a>
+    <a class="read-link" href="#post3" onclick="event.stopPropagation(); openPost('post3')">Read<span class="sr-only">: She Was Never a Sinner</span> <span aria-hidden="true">→</span></a>
   </div>
 
   <div class="post-card" onclick="openPost('post4')">
     <div class="post-meta"><span class="post-num">04</span><span class="post-tag">Expat Life</span></div>
-    <div class="post-title">Why I Left and What I Needed My Daughter to See Before I Did</div>
+    <div class="post-title" role="heading" aria-level="2">Why I Left and What I Needed My Daughter to See Before I Did</div>
     <div class="post-excerpt">This is not an inspiration post. This is the real reasons. What changes when you stop tolerating geography as your default setting.</div>
-    <a class="read-link" onclick="event.stopPropagation(); openPost('post4')">Read →</a>
+    <a class="read-link" href="#post4" onclick="event.stopPropagation(); openPost('post4')">Read<span class="sr-only">: Why I Left and What I Needed My Daughter to See Before I Did</span> <span aria-hidden="true">→</span></a>
   </div>
 
   <div class="post-card" onclick="openPost('post5')">
     <div class="post-meta"><span class="post-num">05</span><span class="post-tag">Theology</span></div>
-    <div class="post-title">114 Sayings. No Miracles. No Story. Just Instructions.</div>
+    <div class="post-title" role="heading" aria-level="2">114 Sayings. No Miracles. No Story. Just Instructions.</div>
     <div class="post-excerpt">The Gospel of Thomas is not narrative. There is no resurrection, no miracles, no arc. Just 114 direct transmissions. Here is why that is the most radical document in the canon.</div>
-    <a class="read-link" onclick="event.stopPropagation(); openPost('post5')">Read →</a>
+    <a class="read-link" href="#post5" onclick="event.stopPropagation(); openPost('post5')">Read<span class="sr-only">: 114 Sayings. No Miracles. No Story. Just Instructions.</span> <span aria-hidden="true">→</span></a>
   </div>
 
   <div class="post-card" onclick="openPost('post6')">
     <div class="post-meta"><span class="post-num">06</span><span class="post-tag">Intentional Parenting</span></div>
-    <div class="post-title">What I Heal in Me, She Never Has to Carry</div>
+    <div class="post-title" role="heading" aria-level="2">What I Heal in Me, She Never Has to Carry</div>
     <div class="post-excerpt">The Law of Correspondence through a parenting lens. The most spiritual work I have ever done is not in a church or on an altar. It is in my own nervous system.</div>
-    <a class="read-link" onclick="event.stopPropagation(); openPost('post6')">Read →</a>
+    <a class="read-link" href="#post6" onclick="event.stopPropagation(); openPost('post6')">Read<span class="sr-only">: What I Heal in Me, She Never Has to Carry</span> <span aria-hidden="true">→</span></a>
   </div>
 
   <div class="post-card" onclick="openPost('post7')">
     <div class="post-meta"><span class="post-num">07</span><span class="post-tag">Universal Laws</span></div>
-    <div class="post-title">Breaking the Ritual</div>
+    <div class="post-title" role="heading" aria-level="2">Breaking the Ritual</div>
     <div class="post-excerpt">The strongest bonds are the ones formed by accident — through repetition, feeling, and a single act most people treat as casual. Here is how they form, how to sever them, and how to never walk into one unaware again.</div>
-    <a class="read-link" onclick="event.stopPropagation(); openPost('post7')">Read →</a>
+    <a class="read-link" href="#post7" onclick="event.stopPropagation(); openPost('post7')">Read<span class="sr-only">: Breaking the Ritual</span> <span aria-hidden="true">→</span></a>
   </div>
 
   <!-- READ THE BOOKS STRIP -->
@@ -426,7 +427,7 @@ nav {
 <!-- POST 1 -->
 <div class="post-single" id="post1">
   <div class="post-single-meta">
-    <button class="back-btn" onclick="closePost()">← All Posts</button>
+    <button class="back-btn" onclick="closePost()"><span aria-hidden="true">←</span> All Posts</button>
     <span class="post-tag">Neurodivergent Life</span>
   </div>
   <h1>What Nobody Told Me About Cleaning With a Neurodivergent Brain</h1>
@@ -451,7 +452,7 @@ nav {
 <!-- POST 2 -->
 <div class="post-single" id="post2">
   <div class="post-single-meta">
-    <button class="back-btn" onclick="closePost()">← All Posts</button>
+    <button class="back-btn" onclick="closePost()"><span aria-hidden="true">←</span> All Posts</button>
     <span class="post-tag">Universal Laws</span>
   </div>
   <h1>The Law of Love Is Not an Emotion</h1>
@@ -481,7 +482,7 @@ nav {
 <!-- POST 3 -->
 <div class="post-single" id="post3">
   <div class="post-single-meta">
-    <button class="back-btn" onclick="closePost()">← All Posts</button>
+    <button class="back-btn" onclick="closePost()"><span aria-hidden="true">←</span> All Posts</button>
     <span class="post-tag">Theology</span>
   </div>
   <h1>She Was Never a Sinner</h1>
@@ -512,7 +513,7 @@ nav {
 <!-- POST 4 -->
 <div class="post-single" id="post4">
   <div class="post-single-meta">
-    <button class="back-btn" onclick="closePost()">← All Posts</button>
+    <button class="back-btn" onclick="closePost()"><span aria-hidden="true">←</span> All Posts</button>
     <span class="post-tag">Expat Life</span>
   </div>
   <h1>Why I Left and What I Needed My Daughter to See Before I Did</h1>
@@ -536,7 +537,7 @@ nav {
 <!-- POST 5 -->
 <div class="post-single" id="post5">
   <div class="post-single-meta">
-    <button class="back-btn" onclick="closePost()">← All Posts</button>
+    <button class="back-btn" onclick="closePost()"><span aria-hidden="true">←</span> All Posts</button>
     <span class="post-tag">Theology</span>
   </div>
   <h1>114 Sayings. No Miracles. No Story. Just Instructions.</h1>
@@ -567,7 +568,7 @@ nav {
 <!-- POST 6 -->
 <div class="post-single" id="post6">
   <div class="post-single-meta">
-    <button class="back-btn" onclick="closePost()">← All Posts</button>
+    <button class="back-btn" onclick="closePost()"><span aria-hidden="true">←</span> All Posts</button>
     <span class="post-tag">Intentional Parenting</span>
   </div>
   <h1>What I Heal in Me, She Never Has to Carry</h1>
@@ -600,7 +601,7 @@ nav {
 <!-- POST 7 -->
 <div class="post-single" id="post7">
   <div class="post-single-meta">
-    <button class="back-btn" onclick="closePost()">← All Posts</button>
+    <button class="back-btn" onclick="closePost()"><span aria-hidden="true">←</span> All Posts</button>
     <span class="post-tag">Universal Laws</span>
   </div>
   <h1>Breaking the Ritual</h1>
@@ -642,17 +643,31 @@ nav {
 <script>
 const STATIC_POST_COUNT = 7;
 
+let lastPostLink = null;
 function openPost(id) {
+  const post = document.getElementById(id);
+  if (!post || !post.classList.contains('post-single')) return;
+  if (!post.classList.contains('active')) lastPostLink = document.querySelector('.read-link[href="#' + id + '"]');
   document.getElementById('blog-index').classList.add('hidden');
   document.querySelectorAll('.post-single').forEach(p => p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+  post.classList.add('active');
   window.scrollTo(0,0);
+  const h = post.querySelector('h1');
+  if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
 }
 function closePost() {
   document.querySelectorAll('.post-single').forEach(p => p.classList.remove('active'));
   document.getElementById('blog-index').classList.remove('hidden');
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   window.scrollTo(0,0);
+  if (lastPostLink) lastPostLink.focus({ preventScroll: true });
 }
+function openPostFromHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (id) openPost(id);
+}
+window.addEventListener('hashchange', openPostFromHash);
+openPostFromHash();
 
 // Load posts from Supabase and inject into the index + DOM
 (async function loadDynamicPosts() {
@@ -685,9 +700,9 @@ function closePost() {
           <span class="post-num">${String(num).padStart(2,'0')}</span>
           <span class="post-tag">${esc(post.tag)}</span>
         </div>
-        <div class="post-title">${esc(post.title)}</div>
+        <div class="post-title" role="heading" aria-level="2">${esc(post.title)}</div>
         <div class="post-excerpt">${esc(post.excerpt)}</div>
-        <a class="read-link" onclick="event.stopPropagation();openPost('${dynId}')">Read →</a>`;
+        <a class="read-link" href="#${dynId}" onclick="event.stopPropagation();openPost('${dynId}')">Read<span class="sr-only">: ${esc(post.title)}</span> <span aria-hidden="true">→</span></a>`;
       index.insertBefore(card, booksStrip);
 
       // Full post panel
@@ -696,7 +711,7 @@ function closePost() {
       panel.id = dynId;
       panel.innerHTML = `
         <div class="post-single-meta">
-          <button class="back-btn" onclick="closePost()">← All Posts</button>
+          <button class="back-btn" onclick="closePost()"><span aria-hidden="true">←</span> All Posts</button>
           <span class="post-tag">${esc(post.tag)}</span>
         </div>
         <h1>${esc(post.title)}</h1>
@@ -708,6 +723,7 @@ function closePost() {
         </div>`;
       document.body.insertBefore(panel, document.querySelector('script'));
     });
+    if (location.hash.startsWith('#dyn-')) openPostFromHash();
   } catch (e) {
     // Supabase unavailable — static posts still work fine
   }

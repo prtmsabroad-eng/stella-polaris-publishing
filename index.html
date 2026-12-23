@@ -148,6 +148,9 @@
   /* Accessibility: skip link + visible focus indicator */
   .skip-link { position: absolute; left: -9999px; top: 0; background: #1C1812; color: #FDFAF4; padding: 0.85rem 1.4rem; z-index: 99999; font-size: 0.95rem; font-weight: 600; text-decoration: none; border-radius: 0 0 6px 0; }
   .skip-link:focus { left: 0; }
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .nav-dropdown:focus-within .nav-dropdown-menu { opacity:1; visibility:visible; }
+  #fof-headline:focus, #fof-headline:focus-visible { outline:none !important; box-shadow:none !important; }
   a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 3px solid #2E90FA !important; outline-offset: 2px !important; box-shadow: 0 0 0 5px rgba(46,144,250,0.35) !important; }
 
   /* Cookie consent banner — blocks analytics/ad scripts until a choice is made */
@@ -838,18 +841,18 @@
   </div>
 </div>
 
-<div class="sf" id="sf"></div>
+<div class="sf" id="sf" aria-hidden="true"></div>
 
 <!-- VIDEO MODAL -->
-<div class="modal" id="modal">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Book trailer video">
   <div class="modal-inner">
-    <button class="modal-close" onclick="closeModal()">✕ Close</button>
-    <iframe id="yt" src="" allowfullscreen allow="autoplay"></iframe>
+    <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close video"><span aria-hidden="true">✕</span> Close</button>
+    <iframe id="yt" src="" title="Nova and the Magic of Faith book trailer" allowfullscreen allow="autoplay"></iframe>
   </div>
 </div>
 
 <!-- NAV -->
-<nav>
+<nav aria-label="Main">
   <div class="nav-left">
     <img src="/img/stella-polaris-publishing-logo.webp" alt="Stella Polaris Publishing" class="nav-logo">
     <span class="nav-name">Stella Polaris<br>Publishing™</span>
@@ -866,12 +869,13 @@
     <a href="/authored" class="nav-link">Authored™</a>
     <a href="/the-itinerary" class="nav-link">The Itinerary</a>
     <a href="/blog" class="nav-link">Journal</a>
-    <a href="/portal" class="nav-portal">⬡ Portal</a>
+    <a href="/portal" class="nav-portal"><span aria-hidden="true">⬡</span> Portal</a>
   </div>
 </nav>
 
 <!-- HERO -->
-<section id="main-content" tabindex="-1" class="hero" role="main">
+<main id="main-content" tabindex="-1">
+<section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
   <img src="/img/home-hero-trees.webp" alt="" class="hero-trees">
@@ -884,7 +888,7 @@
   <div class="hero-content">
   <div class="hero-glass">
     <div class="campaign-badge">
-      <div class="badge-dot"></div>
+      <div class="badge-dot" aria-hidden="true"></div>
       <span class="badge-text">Kickstarter Campaign · Live Now · 30 Days</span>
     </div>
     <span class="hero-pub">Stella Polaris Publishing™ · A Four-Book Series</span>
@@ -895,8 +899,8 @@
     <p class="hero-sub">By Tashia Monique & Nova Giselle</p>
 
     <div class="play-wrap">
-      <a class="play-btn" onclick="openModal()" href="javascript:void(0)">
-        <div class="play-icon"></div>
+      <a class="play-btn" id="play-btn" role="button" onclick="openModal()" href="javascript:void(0)">
+        <div class="play-icon" aria-hidden="true"></div>
         Watch the Trailer
       </a>
     </div>
@@ -1104,11 +1108,13 @@
 
     <!-- WHO WE ARE -->
     <div class="spp-accordion-item">
-      <button class="spp-accordion-trigger" aria-expanded="false">
+      <div role="heading" aria-level="2">
+      <button class="spp-accordion-trigger" id="spp-who-are-btn" aria-expanded="false" aria-controls="spp-who-are">
         <span class="spp-accordion-label">Who We Are</span>
         <span class="spp-accordion-icon" aria-hidden="true"></span>
       </button>
-      <div class="spp-accordion-body">
+      </div>
+      <div class="spp-accordion-body" id="spp-who-are" role="region" aria-labelledby="spp-who-are-btn">
         <p class="lead">Stella Polaris Publishing is an independent publishing house founded in 2025 with one purpose: to create literary resources for the spiritually and physically homeless.</p>
         <p>We publish children's books, adult nonfiction, and educational tools that help families build values, character, and identity without dogma, guilt, or religious structure. Our books are written for the families who still believe in something — just not in the boxes they were handed.</p>
         <p>We also created Authored, a writing tool designed to scaffold the creative writing process for neurodivergent authors and creatives who need accommodations to get their stories out of their heads and onto the page. Human authored books belong on shelves. We are here to make sure they stay there.</p>
@@ -1117,11 +1123,13 @@
 
     <!-- WHO WE SERVE -->
     <div class="spp-accordion-item">
-      <button class="spp-accordion-trigger" aria-expanded="false">
+      <div role="heading" aria-level="2">
+      <button class="spp-accordion-trigger" id="spp-who-serve-btn" aria-expanded="false" aria-controls="spp-who-serve">
         <span class="spp-accordion-label">Who We Serve</span>
         <span class="spp-accordion-icon" aria-hidden="true"></span>
       </button>
-      <div class="spp-accordion-body">
+      </div>
+      <div class="spp-accordion-body" id="spp-who-serve" role="region" aria-labelledby="spp-who-serve-btn">
         <p class="lead">We serve the spiritually homeless and the physically homeless — and often, they are the same person.</p>
         <p>A spiritually homeless person is someone who still believes in something but no longer has a community, a framework, or a place where that belief feels like home.</p>
         <p>They may have grown up in a church, a mosque, a temple, or any structured religious community — and at some point, that structure stopped fitting. Maybe they were hurt inside it. Maybe they simply evolved beyond it. Maybe the doctrine asked them to choose between their faith and their truth, and they chose their truth. Either way, they walked away — or were pushed out — and now they exist in a space where they still feel something, but they have no language, no community, and no framework to hold it.</p>
@@ -1185,18 +1193,18 @@
     <p class="why-body">Most children's books about faith require you to choose a side. Nova does not. It meets children — and the adults reading to them — exactly where they are: curious, wondering, and full of magic they have not been taught to name yet.</p>
     <div class="pillars">
       <div class="pillar">
-        <span class="pillar-icon">✦</span>
-        <span class="pillar-title">Christ Consciousness</span>
+        <span class="pillar-icon" aria-hidden="true">✦</span>
+        <span class="pillar-title" role="heading" aria-level="3">Christ Consciousness</span>
         <p class="pillar-text">The teachings of Yeshua as universal truth — not religious doctrine. Love, healing, and the power that lives in all of us.</p>
       </div>
       <div class="pillar">
-        <span class="pillar-icon">🌿</span>
-        <span class="pillar-title">Ancestral Wisdom</span>
+        <span class="pillar-icon" aria-hidden="true">🌿</span>
+        <span class="pillar-title" role="heading" aria-level="3">Ancestral Wisdom</span>
         <p class="pillar-text">Stories rooted in lineage, memory, and the women who came before. A bridge between generations, built in love.</p>
       </div>
       <div class="pillar">
-        <span class="pillar-icon">🌙</span>
-        <span class="pillar-title">Universal Law</span>
+        <span class="pillar-icon" aria-hidden="true">🌙</span>
+        <span class="pillar-title" role="heading" aria-level="3">Universal Law</span>
         <p class="pillar-text">Children taught that they are the magic — not waiting for it, not hoping for it. Already it. Always it.</p>
       </div>
     </div>
@@ -1238,27 +1246,29 @@
   <span class="section-eyebrow">Notes from the North Star</span>
   <h2 class="section-heading">Essays on law, lineage,<br><em>and what it means to know.</em></h2>
   <div class="journal-grid">
-    <a href="/blog" class="journal-card">
+    <a href="/blog#post3" class="journal-card">
       <span class="journal-tag">Theology</span>
       <h3>She Was Never a Sinner</h3>
       <p>Mary Magdalene was the closest person to the most important teacher in Western history. The story they told about her was always about controlling what women know.</p>
-      <span class="journal-read">Read →</span>
+      <span class="journal-read">Read <span aria-hidden="true">→</span></span>
     </a>
-    <a href="/blog" class="journal-card">
+    <a href="/blog#post2" class="journal-card">
       <span class="journal-tag">Universal Laws</span>
       <h3>The Law of Love Is Not an Emotion</h3>
       <p>Most people think love is something you feel. Nova taught me it is something you do — and why that difference changes everything.</p>
-      <span class="journal-read">Read →</span>
+      <span class="journal-read">Read <span aria-hidden="true">→</span></span>
     </a>
-    <a href="/blog" class="journal-card">
+    <a href="/blog#post6" class="journal-card">
       <span class="journal-tag">Intentional Parenting</span>
       <h3>What I Heal in Me, She Never Has to Carry</h3>
       <p>The most spiritual work I have ever done is not in a church or on an altar. It is in my own nervous system.</p>
-      <span class="journal-read">Read →</span>
+      <span class="journal-read">Read <span aria-hidden="true">→</span></span>
     </a>
   </div>
   <a href="/blog" class="btn-ghost">Read All Posts</a>
 </section>
+
+</main>
 
 <!-- FOOTER -->
 <footer>
@@ -1268,7 +1278,7 @@
       <a href="/advisory" class="footer-door">Stella Polaris Advisory</a>
       <a href="/authored" class="footer-door">Authored™</a>
       <a href="/blog" class="footer-door">Journal</a>
-      <a href="/portal" class="footer-portal">⬡ Client Portal</a>
+      <a href="/portal" class="footer-portal"><span aria-hidden="true">⬡</span> Client Portal</a>
     </div>
   </div>
   <div class="footer-bottom">
@@ -1297,12 +1307,26 @@ function openModal() {
   document.getElementById('yt').src = 'https://www.youtube.com/embed/zJ6g7hhmGFU?autoplay=1&rel=0';
   document.getElementById('modal').classList.add('open');
   document.body.style.overflow = 'hidden';
+  document.querySelector('#modal .modal-close').focus();
 }
 function closeModal() {
-  document.getElementById('modal').classList.remove('open');
+  var m = document.getElementById('modal');
+  var wasOpen = m.classList.contains('open');
+  m.classList.remove('open');
   document.getElementById('yt').src = '';
   document.body.style.overflow = '';
+  if (wasOpen) document.getElementById('play-btn').focus();
 }
+document.getElementById('play-btn').addEventListener('keydown', function(e) {
+  if (e.key === ' ') { e.preventDefault(); openModal(); }
+});
+document.getElementById('modal').addEventListener('keydown', function(e) {
+  if (e.key !== 'Tab') return;
+  var f = this.querySelectorAll('button, iframe');
+  var first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 document.getElementById('modal').addEventListener('click', function(e) {
   if(e.target === this) closeModal();
 });
@@ -1313,18 +1337,19 @@ document.addEventListener('keydown', function(e) {
 
 
 <!-- FOUNDATIONS OF FAITH POPUP -->
-<div id="fof-overlay" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(8,5,26,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;overflow-y:auto;">
+<div id="fof-overlay" role="dialog" aria-modal="true" aria-labelledby="fof-headline" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(8,5,26,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;overflow-y:auto;">
   <div class="fof-modal">
-    <button class="fof-close" onclick="closeFofPopup()" aria-label="Close">✕</button>
+    <button type="button" class="fof-close" onclick="closeFofPopup()" aria-label="Close popup"><span aria-hidden="true">✕</span></button>
     <div class="fof-left">
       <p class="fof-label">Free Download</p>
-      <h2 class="fof-headline">Your cheat sheet to meaningful conversations with your family.</h2>
+      <h2 class="fof-headline" id="fof-headline" tabindex="-1">Your cheat sheet to meaningful conversations with your family.</h2>
       <p class="fof-sub">7 free conversation cards for parents raising children outside doctrine but inside something sacred.</p>
       <form id="fof-form" onsubmit="handleFofSubmit(event)">
+        <label for="fof-email" class="sr-only">Email address</label>
         <input type="email" id="fof-email" class="fof-input" placeholder="Email Address" required autocomplete="email" />
         <button type="submit" class="fof-btn" id="fof-submit-btn">Download Now</button>
       </form>
-      <p class="fof-note" id="fof-msg">Instant access. No spam. Ever.</p>
+      <p class="fof-note" id="fof-msg" aria-live="polite">Instant access. No spam. Ever.</p>
     </div>
     <div class="fof-right">
       <img loading="lazy" src="/img/foundations-of-faith-cover.webp" alt="Foundations of Faith" class="fof-cover" />
@@ -1428,15 +1453,28 @@ document.addEventListener('keydown', function(e) {
     if (sessionStorage.getItem('fof_submitted')) return;
     shown = true;
     var el = document.getElementById('fof-overlay');
+    lastFocus = document.activeElement;
     el.style.display = 'flex';
     document.body.style.overflow = 'hidden';
+    document.getElementById('fof-headline').focus();
   }
+  var lastFocus = null;
   setTimeout(showFofPopup, 1500);
 
   window.closeFofPopup = function() {
-    document.getElementById('fof-overlay').style.display = 'none';
+    var el = document.getElementById('fof-overlay');
+    var wasOpen = el.style.display !== 'none';
+    el.style.display = 'none';
     document.body.style.overflow = '';
+    if (wasOpen && lastFocus && lastFocus.focus && lastFocus !== document.body) lastFocus.focus();
   };
+  document.getElementById('fof-overlay').addEventListener('keydown', function(e) {
+    if (e.key !== 'Tab') return;
+    var f = this.querySelectorAll('button, input');
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement.id === 'fof-headline')) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   document.getElementById('fof-overlay').addEventListener('click', function(e) {
     if (e.target === this) closeFofPopup();

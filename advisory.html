@@ -509,36 +509,36 @@ footer { border-top: 1px solid rgba(201,168,76,0.07); padding: 52px 32px; text-a
         <div class="step active" id="step1">
           <div class="q-num">Question 01 of 04</div><div class="q-text">What brings you here right now?</div><div class="q-hint">Choose the one that lands closest.</div>
           <div class="opts">
-            <button class="opt" onclick="pick(this,1)">I am in the middle of a significant decision and want to understand the timing.</button>
-            <button class="opt" onclick="pick(this,1)">Something has shifted recently and I need a clear read on what is actually happening.</button>
-            <button class="opt" onclick="pick(this,1)">I am building toward something and want an honest map of the year ahead.</button>
-            <button class="opt" onclick="pick(this,1)">I work with astrology regularly and know what I am looking for.</button>
+            <button class="opt" aria-pressed="false" onclick="pick(this,1)">I am in the middle of a significant decision and want to understand the timing.</button>
+            <button class="opt" aria-pressed="false" onclick="pick(this,1)">Something has shifted recently and I need a clear read on what is actually happening.</button>
+            <button class="opt" aria-pressed="false" onclick="pick(this,1)">I am building toward something and want an honest map of the year ahead.</button>
+            <button class="opt" aria-pressed="false" onclick="pick(this,1)">I work with astrology regularly and know what I am looking for.</button>
           </div>
           <button class="btn" id="n1" style="opacity:.35;pointer-events:none;" onclick="go(2)"><span>Continue</span></button>
         </div>
         <div class="step" id="step2">
           <div class="q-num">Question 02 of 04</div><div class="q-text">Do you have your birth time?</div><div class="q-hint">House placements require it. Approximate works. No birth time changes what can be offered.</div>
           <div class="opts">
-            <button class="opt" onclick="pick(this,2)">Yes — I have my exact birth time.</button>
-            <button class="opt" onclick="pick(this,2)">I have an approximate time, within an hour or two.</button>
-            <button class="opt" onclick="pick(this,2)">I know my birth date and location but not the time.</button>
-            <button class="opt" onclick="pick(this,2)">I have no birth time available.</button>
+            <button class="opt" aria-pressed="false" onclick="pick(this,2)">Yes — I have my exact birth time.</button>
+            <button class="opt" aria-pressed="false" onclick="pick(this,2)">I have an approximate time, within an hour or two.</button>
+            <button class="opt" aria-pressed="false" onclick="pick(this,2)">I know my birth date and location but not the time.</button>
+            <button class="opt" aria-pressed="false" onclick="pick(this,2)">I have no birth time available.</button>
           </div>
           <button class="btn" id="n2" style="opacity:.35;pointer-events:none;" onclick="go(3)"><span>Continue</span></button>
-          <button class="btn-back" onclick="go(1)">← Back</button>
+          <button class="btn-back" onclick="go(1)"><span aria-hidden="true">←</span> Back</button>
         </div>
         <div class="step" id="step3">
           <div class="q-num">Question 03 of 04</div><div class="q-text">What is most pressing for you right now?</div><div class="q-hint">Be specific where you can. This shapes the focus of the work.</div>
-          <textarea class="textarea" placeholder="e.g. I am reconsidering a significant business decision. I just navigated a major transition. I am entering a new chapter and want to understand what I am walking into..."></textarea>
+          <textarea class="textarea" aria-label="What is most pressing for you right now?" placeholder="e.g. I am reconsidering a significant business decision. I just navigated a major transition. I am entering a new chapter and want to understand what I am walking into..."></textarea>
           <button class="btn" onclick="go(4)"><span>Continue</span></button>
-          <button class="btn-back" onclick="go(2)">← Back</button>
+          <button class="btn-back" onclick="go(2)"><span aria-hidden="true">←</span> Back</button>
         </div>
         <div class="step" id="step4">
           <div class="q-num">Question 04 of 04</div><div class="q-text">Your name and email.</div><div class="q-hint">This is how I will reach you with next steps. Your information is not shared under any circumstances.</div>
-          <input type="text" class="field" placeholder="Your name" id="nameField">
-          <input type="email" class="field" placeholder="Your email address" id="emailField" style="margin-top:4px;">
+          <input type="text" class="field" placeholder="Your name" id="nameField" aria-label="Your name" autocomplete="name">
+          <input type="email" class="field" placeholder="Your email address" id="emailField" aria-label="Your email address" autocomplete="email" style="margin-top:4px;">
           <button class="btn" onclick="submitForm()"><span>Submit Your Intake</span></button>
-          <button class="btn-back" onclick="go(3)">← Back</button>
+          <button class="btn-back" onclick="go(3)"><span aria-hidden="true">←</span> Back</button>
         </div>
       </div>
       <div class="success" id="success">
@@ -625,7 +625,7 @@ const dotsEl=document.getElementById("stepDots");
 for(let i=1;i<=total;i++){const d=document.createElement("div");d.className="dot"+(i===1?" active":"");d.id="d"+i;dotsEl.appendChild(d);}
 function upDots(n){for(let i=1;i<=total;i++){document.getElementById("d"+i).className="dot"+(i===n?" active":i<n?" done":"");}}
 function go(n){document.getElementById("step"+cur).classList.remove("active");cur=n;document.getElementById("step"+cur).classList.add("active");upDots(cur);}
-function pick(el,s){el.parentElement.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));el.classList.add("sel");const b=document.getElementById("n"+s);if(b){b.style.opacity="1";b.style.pointerEvents="auto";}}
+function pick(el,s){el.parentElement.querySelectorAll(".opt").forEach(o=>{o.classList.remove("sel");o.setAttribute("aria-pressed","false");});el.classList.add("sel");el.setAttribute("aria-pressed","true");const b=document.getElementById("n"+s);if(b){b.style.opacity="1";b.style.pointerEvents="auto";}}
 async function submitForm() {
   const name = document.getElementById("nameField").value.trim();
   const email = document.getElementById("emailField").value.trim();
