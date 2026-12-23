@@ -254,9 +254,9 @@
 
     <div class="capture-card">
       <form id="gathering-form" class="capture-form" onsubmit="return handleGatheringSubmit(event)">
-        <input type="email" id="gathering-email" class="capture-input" placeholder="Your email" required>
+        <input type="email" id="gathering-email" class="capture-input" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
         <button type="submit" id="gathering-submit-btn" class="btn">Save My Spot</button>
-        <div id="gathering-msg" class="capture-msg"></div>
+        <div id="gathering-msg" class="capture-msg" aria-live="polite"></div>
       </form>
 
       <div id="gathering-confirm" class="confirm-state">

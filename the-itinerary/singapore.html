@@ -367,7 +367,7 @@
   .form-input:focus { border-color: var(--teal); }
   textarea.form-input { resize: vertical; min-height: 110px; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-  .form-hint { font-size: 0.67rem; color: rgba(245,237,216,0.38); margin-top: 0.3rem; }
+  .form-hint { font-size: 0.67rem; color: rgba(245,237,216,0.6); margin-top: 0.3rem; }
 
   .upload-area {
     border: 1px dashed rgba(245,237,216,0.22); border-radius: 2px;
@@ -376,7 +376,7 @@
   }
   .upload-area:hover { border-color: var(--teal); }
   .upload-icon { font-size: 1.4rem; margin-bottom: 0.3rem; }
-  .upload-text { font-size: 0.73rem; color: rgba(245,237,216,0.45); line-height: 1.5; }
+  .upload-text { font-size: 0.73rem; color: rgba(245,237,216,0.6); line-height: 1.5; }
   .upload-files-preview { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
   .upload-file-chip {
     background: rgba(59,191,176,0.15); border: 1px solid rgba(59,191,176,0.3);
@@ -426,7 +426,7 @@
 
 
 <!-- TOAST -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- NAV -->
 <nav>
@@ -586,34 +586,34 @@
     <div class="submit-form" id="submission-form">
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">Your Name <span class="required">*</span></label>
+          <label class="form-label" for="field-name">Your Name <span class="required">*</span></label>
           <input type="text" class="form-input" id="field-name" placeholder="First name is fine">
         </div>
         <div class="form-group">
-          <label class="form-label">Email <span class="required">*</span></label>
+          <label class="form-label" for="field-email">Email <span class="required">*</span></label>
           <input type="email" class="form-input" id="field-email" placeholder="Private — never displayed">
           <div class="form-hint">We'll never share or display your email</div>
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label">Your Experience <span class="required">*</span></label>
+        <label class="form-label" for="field-story">Your Experience <span class="required">*</span></label>
         <textarea class="form-input" id="field-story" placeholder="What did you do? What would you tell another mom planning this trip? What actually worked?"></textarea>
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">TikTok or YouTube Link</label>
+          <label class="form-label" for="field-video">TikTok or YouTube Link</label>
           <input type="text" class="form-input" id="field-video" placeholder="Paste your video link">
           <div class="form-hint">We'll embed it automatically</div>
         </div>
         <div class="form-group">
-          <label class="form-label">Kids' Ages</label>
+          <label class="form-label" for="field-ages">Kids' Ages</label>
           <input type="text" class="form-input" id="field-ages" placeholder="e.g. 4 and 7">
         </div>
       </div>
       <div class="form-group">
         <label class="form-label">Photos (up to 5 · max 5MB each)</label>
-        <div class="upload-area" id="upload-area" onclick="document.getElementById('file-input').click()">
-          <div class="upload-icon">📷</div>
+        <div class="upload-area" id="upload-area" role="button" tabindex="0" aria-label="Upload photos from your trip" onclick="document.getElementById('file-input').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('file-input').click();}">
+          <div class="upload-icon" aria-hidden="true">📷</div>
           <div class="upload-text">Tap to upload photos from your trip<br><small>JPG, PNG · up to 5 photos · 5MB each</small></div>
           <div class="upload-files-preview" id="files-preview"></div>
         </div>

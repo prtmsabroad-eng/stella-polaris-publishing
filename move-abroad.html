@@ -295,9 +295,9 @@
         <div class="product-microhook">Stuck on "where do I even start"?</div>
         <div class="product-desc">A full workbook, not just a checklist. Reflection prompts, boundary work, and your first real action steps, built to take you from scrolling and wondering to actually packing a bag. Created for single moms and solo women ready to begin with clarity, not chaos.</div>
         <form id="passport-form" class="passport-form" onsubmit="return handlePassportSubmit(event)">
-          <input type="email" id="passport-email" class="passport-input" placeholder="Your email" required>
+          <input type="email" id="passport-email" class="passport-input" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
           <button type="submit" id="passport-submit-btn" class="btn-buy free-btn passport-submit">Send Me the Workbook</button>
-          <div id="passport-msg" class="passport-msg"></div>
+          <div id="passport-msg" class="passport-msg" aria-live="polite"></div>
         </form>
         <div class="upsell-nudge">Ready to actually leave? <a href="#playbook-card">The Playbook walks you through it →</a></div>
       </div>
